@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>My Dashboard</title>
+      <!--External stylesheet and google font-->
+      <link rel="stylesheet" href="styles.css" />
+      <link
+         rel="stylesheet"
+         href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+      <link
+         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+         rel="stylesheet" />
+      <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+   </head>
+   <body>
+      <div class="grid-container">
+         <!--Profile card-->
+
+         <div class="card" id="profile-card">
+            <img src="images/berry.JPEG" alt="Profile Picture" />
+
+            <div class="info">
+               <h1 id="display-name">Quang Vo</h1>
+               <p id="display-email">voqd@vcu.edu</p>
+            </div>
+
+            <div class="color-tag">
+               <span class="display-color-box" id="display-color-box"></span>
+               <p id="display-color-label">Purple</p>
+            </div>
+         </div>
+
+         <!-----------------------------User input form---------------------------------->
+
+         <div class="card" id="user-form">
+            <form>
+               <input id="name" type="text" placeholder="Name" required />
+               <input id="email" type="email" placeholder="Email" required />
+               <div class="color-row">
+                  <span>Favorite Color</span>
+                  <input id="color" type="color" value="#9b8ab4" />
+               </div>
+
+               <button type="submit">Update Profile</button>
+            </form>
+            <div id="error"></div>
+         </div>
+         <!---------------------------Fetched user details card------------------------------------>
+
+         <div class="card" id="user-details">
+            <div class="users-details-header">
+               <span><i class="ti ti-list-details"></i> User Details</span>
+               <div id="btnwrap">
+                  <button
+                     type="button"
+                     class="users-details-btn"
+                     id="view-all-btn"
+                     title="View all users">
+                     View All
+                  </button>
+
+                  <button
+                     type="button"
+                     class="users-details-btn"
+                     id="fetchbtn"
+                     title="Get a random user">
+                     Fetch
+                  </button>
+                  <button
+                     type="button"
+                     class="users-details-btn"
+                     id="clearbtn"
+                     title="Clear profile">
+                     Clear
+                  </button>
+               </div>
+            </div>
+            <ul id="user-list"></ul>
+         </div>
+
+         <!--------------------------Favorite users Card------------------------------------->
+
+         <div class="card" id="favorite-users">
+            <div class="favorite-users-header">
+               <span> <i class="ti ti-user-star"></i> Favorite Users </span>
+               <button
+                  type="button"
+                  class="users-details-btn"
+                  id="clearbtnfav"
+                  title="Clear favorite users">
+                  Clear
+               </button>
+            </div>
+            <ul id="fav-list"></ul>
+         </div>
+
+         <!--Digital clock card with greetings, a checkbox for 24hr/12hr format, and current date-->
+
+         <div class="card" id="clock">
+            <div class="clock-header">
+               <div class="greetings" id="greetings">Good evening, Quang</div>
+               <div class="sw">
+                  <label for="switch">24-Hour</label>
+                  <input type="checkbox" id="switch" />
+               </div>
+            </div>
+
+            <!--Message from the server's environment variable-->
+            <p id="server-message">Loading...</p>
+
+            <div class="clock-main">
+               <div class="time-wrap">
+                  <div class="time" id="time">00:00:00</div>
+                  <div class="ampm" id="ampm">AM</div>
+               </div>
+               <div class="date">
+                  <div id="date">January 1, 2026</div>
+                  <div id="weekday">Monday</div>
+               </div>
+            </div>
+         </div>
+
+         <!-------------------Bookmarks Card with sorting by a-z,z-a, most recently------------------------->
+
+         <div class="card" id="bookmarks">
+            <div class="bookmarks-top">
+               <span class="bookmarks-header"
+                  ><i class="ti ti-link"></i> Bookmarks</span
+               >
+               <div class="sort-wrap">
+                  <button id="sort-btn" type="button">
+                     <i class="ti ti-dots"></i>
+                  </button>
+                  <div id="sort-menu">
+                     <button type="button" class="sort-btn" data-sort="az">
+                        A-Z
+                     </button>
+                     <button type="button" class="sort-btn" data-sort="za">
+                        Z-A
+                     </button>
+                     <button
+                        type="button"
+                        class="sort-btn showing"
+                        data-sort="recent">
+                        Recently added
+                     </button>
+                  </div>
+               </div>
+            </div>
+
+            <ul id="link-list"></ul>
+
+            <form id="link-form">
+               <input
+                  id="link-name"
+                  type="text"
+                  placeholder="Add name for link" />
+               <input id="link-url" type="text" placeholder="example.vcu.edu" />
+               <p id="link-error"></p>
+
+               <button type="submit" id="add-link">Add link</button>
+            </form>
+         </div>
+
+         <!--------------To-do List card: add, delete, check, and filter by active or completed-------------->
+
+         <div class="card" id="to-do-list">
+            <div class="to-do-header">
+               <span><i class="ti ti-checklist"></i> To-do List</span>
+            </div>
+            <form class="to-do-form" id="to-do-form">
+               <input
+                  id="task-input"
+                  type="text"
+                  placeholder="Add a new task" />
+               <button type="submit" id="add">
+                  <i class="ti ti-plus"></i>
+               </button>
+            </form>
+            <div id="form-error"></div>
+            <div class="filter" id="filter">
+               <button
+                  type="button"
+                  class="filter-btn showing"
+                  data-filter="all">
+                  All
+               </button>
+               <button type="button" class="filter-btn" data-filter="active">
+                  Active
+               </button>
+               <button type="button" class="filter-btn" data-filter="completed">
+                  Completed
+               </button>
+            </div>
+            <ul id="list"></ul>
+         </div>
+
+         <!---------------------------Activity log card--------------------------->
+
+         <div class="card" id="activity-log">
+            <div class="log-top">
+               <span class="log-header"
+                  ><i class="ti ti-logs"></i> Activity Log</span
+               >
+               <button type="button" id="clear-log">Clear</button>
+            </div>
+            <ul id="log-list"></ul>
+         </div>
+      </div>
+
+      <footer>
+         <p>Personal Dashboard • 2026</p>
+      </footer>
+      <script src="app.js"></script>
+   </body>
+</html>

@@ -1,0 +1,911 @@
+:root {
+   --gojopurple: #9b8ab4;
+   --glass: #94949440;
+   --glassborder: #ffffff4d;
+   --buttonbackground: #66666e91;
+   --checkedGreen: #34c759;
+   --placeholder: #3c3c43a6;
+   --favColor: #9b8ab4;
+   --errorRed: #ff5c46da;
+   --starGold: #ffcc00;
+}
+* {
+   box-sizing: border-box;
+   font-family:
+      'Poppins',
+      -apple-system,
+      sans-serif;
+   scrollbar-width: thin;
+   scrollbar-color: var(--glassborder) transparent;
+}
+
+html {
+   scrollbar-color: var(--glassborder);
+}
+
+/*---------Background and body auto adjust to browser size---------*/
+body {
+   margin: 0;
+   min-height: 100vh;
+   background: url('images/macey11-rainbow-8221835_1920.jpg') no-repeat center;
+   background-size: cover;
+}
+
+.grid-container {
+   display: grid;
+   grid-template-columns: repeat(8, 1fr);
+   gap: 1rem;
+   min-height: 100vh;
+   max-width: 1280px;
+   margin-inline: auto;
+   align-content: center;
+   padding: 1rem;
+}
+
+/*--------------Profile card styling, apply to all cards-------------*/
+
+.card {
+   display: flex;
+   justify-content: center;
+   flex-direction: column;
+   align-items: center;
+   text-align: center;
+   padding: 1rem;
+   border-radius: 1rem;
+   border: 1px solid var(--glassborder);
+   background-color: var(--glass);
+   backdrop-filter: blur(20px);
+   color: white;
+}
+#profile-card {
+   transition: 0.3s ease;
+   grid-column: span 5;
+}
+#profile-card img {
+   margin-top: 1rem;
+   width: 150px;
+   height: 150px;
+   border-radius: 50%;
+   border: 2px solid white;
+   object-fit: cover;
+}
+
+#profile-card:hover {
+   transform: translateY(-2px);
+
+   box-shadow: 0 0.5rem 0.5rem var(--gojopurple);
+}
+
+.color-tag {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.5rem;
+}
+
+.display-color-box {
+   width: 20px;
+   height: 20px;
+   border-radius: 10%;
+   background: var(--gojopurple);
+   transition: background 0.3s ease;
+}
+#display-name {
+   font-size: 2rem;
+   font-weight: 400;
+   margin-top: 15px;
+   margin-bottom: 0px;
+}
+#display-email {
+   margin: 0px;
+}
+
+/*-----------User form card-----------*/
+#user-form {
+   grid-column: span 3;
+}
+#user-form form {
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+   gap: 0.5rem;
+}
+
+.color-row {
+   display: flex;
+   gap: 0.5rem;
+   margin-left: 3px;
+}
+
+#color {
+   appearance: none;
+   width: 24px;
+   min-width: 24px;
+   height: 24px;
+   background-color: transparent;
+   border: none;
+   padding: 0;
+   cursor: pointer;
+}
+
+#color::-webkit-color-swatch-wrapper {
+   padding: 0; /* remove the gap around the color */
+}
+
+#color::-webkit-color-swatch {
+   border: none;
+   border-radius: 100%; /* makes the color selectpr round */
+   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+#name,
+#email {
+   padding: 0.7rem;
+   font-size: 1rem;
+   border: none;
+   border-radius: 999px;
+   outline: none;
+   background-color: var(--glassborder);
+   color: white;
+   transition: 0.3s ease;
+}
+
+#name:focus,
+#email:focus {
+   box-shadow: 0 0 0.5rem rgb(0, 0, 0, 0.25);
+   transform: scale(1.08);
+}
+
+::placeholder {
+   color: var(--placeholder);
+}
+
+/*Submit button with hover animation*/
+#user-form button {
+   width: 100%;
+   padding: 0.7rem;
+   font-size: 1rem;
+   border-radius: 999px;
+   margin-bottom: 1rem;
+   cursor: pointer;
+   transition: 0.3s ease;
+   border: 2px solid var(--glassborder);
+   background-color: transparent;
+   color: white;
+}
+
+#user-form button:hover {
+   background-color: white;
+   color: slategray;
+}
+
+/*-----------------User details card & Favorite users card----------------*/
+#user-details,
+#favorite-users {
+   grid-column: span 4;
+   align-items: stretch;
+   justify-content: flex-start;
+   text-align: left;
+   min-height: 340px;
+   max-height: 600px;
+}
+
+.users-details-header,
+.favorite-users-header {
+   display: flex;
+   gap: 2rem;
+   justify-content: space-between;
+   font-size: 2rem;
+   white-space: nowrap;
+   align-items: center;
+}
+
+#btnwrap {
+   display: flex;
+   gap: 1rem;
+   align-items: center;
+}
+.users-details-btn {
+   font-size: 1rem;
+   padding: 0.3rem 0.85rem;
+   border: 2px solid var(--glassborder);
+   border-radius: 999px;
+   background-color: transparent;
+   color: white;
+   cursor: pointer;
+   transition: 0.3s ease;
+}
+
+.users-details-btn:hover {
+   background-color: white;
+   color: slategray;
+}
+
+#user-list,
+#fav-list {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+   overflow-y: auto;
+}
+
+.user-row {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+   padding: 0.5rem;
+   border-top: 1px solid var(--glassborder);
+   transition: background-color 0.3s ease;
+   animation: fadeIn 0.3s ease;
+}
+
+.user-row:hover {
+   background-color: var(--glass);
+}
+
+/*highlight the user currently in the profile card*/
+.user-row.selected {
+   background-color: var(--glass);
+}
+
+.user-info {
+   margin-right: auto;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.user-row .user-info {
+   cursor: pointer;
+}
+
+.user-row .user-info:hover strong {
+   text-decoration: underline;
+}
+
+.user-info strong {
+   font-weight: 500;
+}
+
+.user-info small {
+   opacity: 0.7;
+}
+
+.star {
+   flex-shrink: 0;
+   background-color: transparent;
+   border-radius: 0.5rem;
+   border: none;
+   color: inherit;
+   cursor: pointer;
+   font-size: 1.3rem;
+   transition: 0.3s ease;
+}
+
+.star.on {
+   color: var(--starGold);
+}
+.star:hover {
+   background-color: var(--glassborder);
+   box-shadow: 0 0 0.5rem rgb(0, 0, 0, 0.25);
+}
+
+@keyframes fadeIn {
+   from {
+      opacity: 0;
+      transform: translateY(4px);
+   }
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+/* Full details of the fetched user*/
+.user-detail {
+   padding: 0.5rem;
+   border-top: 1px solid var(--glassborder);
+   animation: fadeIn 0.3s ease;
+}
+
+.user-head {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+   padding-bottom: 0.5rem;
+   font-size: 1.1rem;
+}
+
+.user-detail p {
+   margin: 0.4rem 0;
+   font-weight: 300;
+}
+
+.user-detail p .ti {
+   opacity: 0.7;
+   margin-right: 0.5rem;
+}
+
+/*-----------------Digital clock card with dynamic greetings----------------*/
+
+#clock {
+   min-width: 775px;
+   grid-column: span 8;
+}
+
+.clock-header {
+   width: 100%;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+/*Button from HTML checkbox, has animation and turns green when checked*/
+.sw {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+   font-weight: 300;
+   border-radius: 999px;
+   padding: 8px;
+   background-color: var(--glassborder);
+}
+
+#switch {
+   appearance: none;
+   position: relative;
+   width: 70px;
+   height: 30px;
+   margin: 0;
+   border-radius: 999px;
+   background-color: var(--buttonbackground);
+   cursor: pointer;
+   transition: background 0.35s;
+}
+
+#switch::after {
+   content: '';
+   position: absolute;
+   top: 2.5px;
+   bottom: 2.5px;
+   left: 2.5px;
+   width: 40px;
+   border-radius: inherit;
+   background: white;
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+   transition: transform 0.55s cubic-bezier(0.4, 1.45, 0.5, 1); /*the slider slightly overshoot before returning to container */
+}
+
+#switch:checked {
+   background: var(--checkedGreen);
+}
+
+#switch:checked::after {
+   transform: translateX(25px);
+}
+
+.greetings {
+   font-style: italic;
+   font-size: 2rem;
+   font-weight: 200;
+}
+
+/*Styling time and date*/
+
+.clock-main {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   width: 100%;
+}
+
+.time-wrap {
+   display: flex;
+   width: 45%;
+   align-items: baseline;
+}
+
+/*Using a different font that has same numbers width so my AM PM can stay still*/
+.time {
+   font-family:
+      'Inter',
+      -apple-system,
+      sans-serif;
+   font-variant-numeric: tabular-nums;
+   font-size: 100px;
+   font-weight: 600;
+   letter-spacing: 6px;
+}
+
+.ampm {
+   font-size: 30px;
+   font-weight: 200;
+}
+
+.date {
+   font-size: 2rem;
+   font-weight: 200;
+   text-align: end;
+}
+/*---------------Bookmarks Card-----------*/
+
+#bookmarks {
+   display: flex;
+   align-items: stretch;
+   flex-direction: column;
+   justify-content: flex-start;
+   min-height: 340px;
+   max-height: 600px;
+   grid-column: span 3;
+}
+
+.bookmarks-top {
+   display: flex;
+   justify-content: space-between;
+   align-items: baseline;
+}
+
+.bookmarks-header {
+   white-space: nowrap;
+   font-size: 2rem;
+}
+
+/* Sort button + dropdown */
+.sort-wrap {
+   position: relative;
+}
+.sort-wrap:hover #sort-menu {
+   display: flex;
+}
+#sort-menu::before {
+   content: '';
+   position: absolute;
+   top: -8px;
+   left: 0;
+   right: 0;
+   height: 8px;
+}
+
+#sort-btn {
+   flex-shrink: 0;
+   font-size: 19px;
+   border: none;
+   border-radius: 50%;
+   background-color: transparent;
+   color: white;
+   cursor: pointer;
+   transition: 0.3s ease;
+}
+
+#sort-btn:hover {
+   background-color: var(--glassborder);
+   box-shadow: 0 0 0.5rem rgb(0, 0, 0, 0.25);
+}
+
+#sort-menu {
+   display: none;
+   position: absolute;
+   right: 0;
+   top: 100%;
+   z-index: 10;
+   flex-direction: column;
+   gap: 4px;
+   min-width: 145px;
+   padding: 6px;
+   border-radius: 1rem;
+   background-color: rgb(80, 80, 80);
+}
+
+#sort-menu button {
+   padding: 0.3rem 0.85rem;
+   border: none;
+   border-radius: 1rem;
+   background-color: transparent;
+   color: white;
+   text-align: left;
+   cursor: pointer;
+   transition: 0.3s ease;
+}
+
+#sort-menu button:hover,
+#sort-menu button:focus {
+   background-color: var(--glassborder);
+}
+
+#sort-menu button.showing {
+   pointer-events: none;
+   color: inherit;
+   background-color: var(--glassborder);
+}
+
+#link-form {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: stretch;
+   gap: 10px;
+   width: 100%;
+   margin-top: auto;
+}
+
+#link-name,
+#link-url {
+   max-width: 170px;
+   padding: 0.7rem;
+   font-size: 1rem;
+   border: none;
+   border-radius: 999px;
+   outline: none;
+   background-color: var(--glassborder);
+   color: white;
+   transition: 0.3s ease;
+}
+
+#link-name:focus,
+#link-url:focus {
+   box-shadow: 0 0 0.5rem rgb(0, 0, 0, 0.25);
+   transform: scale(1.1);
+}
+
+#link-form input::placeholder {
+   color: var(--placeholder);
+}
+
+#link-form button {
+   width: auto;
+   margin-left: auto;
+   padding: 0.7rem;
+   font-size: 1rem;
+   border-radius: 999px;
+   cursor: pointer;
+   transition: 0.3s ease;
+   border: 2px solid var(--glassborder);
+   background-color: transparent;
+   color: white;
+}
+
+#link-form button:hover {
+   background-color: white;
+   color: slategray;
+}
+
+#link-error {
+   flex-basis: 100%;
+   margin: 0 0 0 12px;
+   color: #ff5c46da;
+   font-size: 0.9rem;
+}
+
+#link-error:empty {
+   display: none;
+}
+
+#link-list {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+#link-list li {
+   display: flex;
+   justify-content: space-between;
+   gap: 0.5rem;
+   padding: 0.5rem;
+   border-top: 1px solid var(--glassborder);
+}
+
+#link-list li a {
+   color: inherit;
+   text-decoration: none;
+}
+
+#link-list li a:hover {
+   text-decoration: underline;
+}
+
+#link-list li button {
+   background: none;
+   border-radius: 0.5rem;
+   color: inherit;
+   cursor: pointer;
+   font-size: 1.3rem;
+   transition: 0.3s ease;
+   border: none;
+   flex-shrink: 0;
+}
+#link-list li button:hover {
+   background-color: var(--glassborder);
+   box-shadow: 0 0 0.5rem rgb(0, 0, 0, 0.25);
+}
+/*---------------To-do list card-----------*/
+
+#to-do-list {
+   display: flex;
+   grid-column: span 5;
+   align-items: stretch;
+   flex-direction: column;
+   justify-content: flex-start;
+   min-height: 340px;
+   max-height: 600px;
+}
+
+.to-do-header {
+   align-self: flex-start;
+   text-align: left;
+   font-size: 2rem;
+}
+
+.to-do-form {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   width: 100%;
+}
+
+#task-input {
+   flex: 1;
+   padding: 0.7rem;
+   font-size: 1rem;
+   border: none;
+   border-radius: 999px;
+   outline: none;
+   background-color: var(--glassborder);
+   color: white;
+   transition: 0.3s ease;
+}
+
+#task-input:focus {
+   box-shadow: 0 0 0.5rem rgb(0, 0, 0, 0.25);
+   transform: scale(1.04);
+}
+
+#add {
+   font-size: 1.5rem;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin-left: 15px;
+   padding: 10px;
+   border-radius: 50%;
+   background-color: #0080ff;
+   color: white;
+   border: 2px solid var(--glassborder);
+   cursor: pointer;
+   transition: all 0.2s ease;
+}
+
+#add:hover {
+   transform: scale(1.1);
+   background-color: rgb(81, 166, 252);
+}
+
+#form-error {
+   margin-left: 12px;
+   margin-top: 5px;
+   color: #ff5c46da;
+   font-size: 0.9rem;
+}
+.filter {
+   display: flex;
+   gap: 8px;
+   margin-bottom: 8px;
+}
+.filter-btn {
+   flex: 1;
+   font-size: 1rem;
+   padding: 0.3rem 0.85rem;
+   margin: 5px;
+   border: 2px solid var(--glassborder);
+   border-radius: 999px;
+   background-color: transparent;
+   color: white;
+   cursor: pointer;
+   transition: 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus {
+   background-color: var(--glassborder);
+}
+
+.filter-btn.showing {
+   pointer-events: none;
+   background-color: white;
+   color: slategray;
+   box-shadow: 0 0 0.5rem rgb(0, 0, 0, 0.25);
+}
+
+#list {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+   overflow-y: auto;
+}
+
+#list li {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+   padding: 0.5rem;
+   border-top: 1px solid var(--glassborder);
+}
+
+#list li span {
+   margin-right: auto;
+   background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0
+      1.5px; /*strike through effect as animated line*/
+   transition:
+      background-size 0.3s ease 0.1s,
+      color 0.3s;
+   text-overflow: ellipsis;
+   overflow-x: hidden;
+   white-space: nowrap;
+}
+
+#list li span.completed {
+   background-size: 100% 1.5px;
+   opacity: 0.5;
+}
+
+#list input[type='checkbox'] {
+   appearance: none;
+   box-sizing: border-box;
+   width: 1.3rem;
+   height: 1.3rem;
+   border: 2px solid var(--glassborder);
+   border-radius: 50%;
+   cursor: pointer;
+   padding: 1px;
+   transition:
+      background-color 0.4s ease-in-out,
+      border-color 0.6s ease-in-out;
+   background-color: transparent;
+   background-clip: content-box;
+   flex-shrink: 0;
+}
+
+#list input[type='checkbox']:checked {
+   background-color: var(--favColor);
+   border-color: var(--favColor);
+}
+
+#list li button {
+   background-color: transparent;
+   border-radius: 0.5rem;
+   border: none;
+   color: inherit;
+   cursor: pointer;
+   font-size: 1.3rem;
+   transition: 0.3s ease;
+}
+
+#list li button:hover {
+   background-color: var(--glassborder);
+   box-shadow: 0 0 0.5rem rgb(0, 0, 0, 0.25);
+}
+
+/*---------------Activity log card-----------*/
+
+#activity-log {
+   grid-column: span 8;
+   align-items: stretch;
+   text-align: left;
+}
+
+.log-top {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+
+.log-header {
+   font-size: 2rem;
+}
+
+#clear-log {
+   font-size: 1rem;
+   padding: 0.3rem 0.85rem;
+   border: 2px solid var(--glassborder);
+   border-radius: 999px;
+   background-color: transparent;
+   color: white;
+   cursor: pointer;
+   transition: 0.3s ease;
+}
+
+#clear-log:hover {
+   background-color: white;
+   color: slategray;
+}
+
+#log-list {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+   max-height: 220px;
+   overflow-x: hidden;
+}
+
+#log-list li {
+   display: flex;
+   gap: 0.5rem;
+   padding: 0.5rem;
+   border-top: 1px solid var(--glassborder);
+   align-items: baseline;
+}
+
+#log-list time {
+   opacity: 0.6;
+   font-size: 0.8rem;
+}
+
+/* empty message, shows when list has no items */
+#log-list:empty::before {
+   content: 'No activity yet';
+   display: block;
+   padding: 0.5rem;
+   border-top: 1px solid var(--glassborder);
+   opacity: 0.6;
+}
+
+footer {
+   text-align: center;
+   color: #aaa;
+   font-size: 12px;
+}
+
+/*---------------Server message-----------*/
+#server-message {
+   align-self: flex-start;
+   margin: 0.5rem 0 0;
+   font-weight: 300;
+}
+
+/*---------------Tablet and phone layout: one card per row-----------*/
+@media (max-width: 900px) {
+   .grid-container {
+      grid-template-columns: minmax(0, 1fr);
+   }
+
+   #profile-card,
+   #user-form,
+   #user-details,
+   #favorite-users,
+   #clock,
+   #bookmarks,
+   #to-do-list,
+   #activity-log {
+      grid-column: span 1;
+      min-width: 0;
+   }
+
+   .users-details-header,
+   .favorite-users-header {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+   }
+
+   .clock-header,
+   .clock-main {
+      flex-direction: column;
+      gap: 0.5rem;
+   }
+
+   #server-message {
+      align-self: center;
+   }
+
+   .time-wrap {
+      width: auto;
+   }
+
+   .time {
+      font-size: clamp(2.5rem, 12vw, 100px);
+      letter-spacing: 2px;
+   }
+
+   .date {
+      text-align: center;
+   }
+
+   #task-input {
+      min-width: 0;
+   }
+}
